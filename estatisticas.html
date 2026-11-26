@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Estatísticas das Peneiras Esportivas · PA-Sports</title>
+    <meta name="description" content="Veja de forma visual quais modalidades têm mais peneiras cadastradas e quantos atletas participam na plataforma PA-Sports.">
+    <meta property="og:title" content="Estatísticas das Peneiras Esportivas · PA-Sports">
+    <meta property="og:description" content="Veja de forma visual quais modalidades têm mais peneiras cadastradas e quantos atletas participam na plataforma PA-Sports.">
+
+    <!-- Estilos: compartilhado + específico da página -->
+    <link rel="stylesheet" href="css/comum.css">
+    <link rel="stylesheet" href="css/estatisticas.css">
+</head>
+<body>
+    <a href="#main" class="skip">Pular para o conteúdo</a>
+
+    <!-- ================= CABEÇALHO ================= -->
+    <header>
+        <div class="wrap nav">
+            <a href="index.html" class="logo" aria-label="PA-Sports, início"> <span>PA<b>-Sports</b></span></a>
+
+            <nav id="nav" aria-label="Principal">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="estatisticas.html" class="on" aria-current="page">Estatísticas</a></li>
+                    <li><a href="downloads.html" class="cta">⬇ Downloads</a></li>
+                </ul>
+            </nav>
+
+            <div class="tools">
+                <button class="ib" id="theme" aria-label="Alternar tema">◐</button>
+                <div class="accessibility-tools" aria-label="Ferramentas de acessibilidade">
+                <label class="language-control" title="Idioma">🌐<select id="language" aria-label="Selecionar idioma">
+                    <option value="pt-BR">PT-BR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                </select></label>
+                <div class="accessibility-control">
+                    <button class="ib" id="accessibility" type="button" aria-label="Abrir opções de acessibilidade" aria-expanded="false">♿</button>
+                    <div class="accessibility-menu" id="accessibilityMenu" hidden>
+                        <strong data-i18n="accessibility.title">Acessibilidade</strong>
+                        <button type="button" data-color="standard" data-i18n="accessibility.standard">Modo padrão</button>
+                        <button type="button" data-color="protanopia" data-i18n="accessibility.protanopia">Protanopia</button>
+                        <button type="button" data-color="deuteranopia" data-i18n="accessibility.deuteranopia">Deuteranopia</button>
+                        <button type="button" data-color="tritanopia" data-i18n="accessibility.tritanopia">Tritanopia</button>
+                        <button type="button" data-color="grayscale" data-i18n="accessibility.grayscale">Escala de cinza</button>
+                    </div>
+                </div>
+            </div>
+                <button class="ib" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- ================= TÍTULO + INTRODUÇÃO ================= -->
+        <div class="est-hero">
+            <div class="wrap">
+                <span class="tag">Painel de dados</span>
+                <h1>Estatísticas das <span>Peneiras Esportivas</span></h1>
+                <p>Descubra de forma rápida quais modalidades concentram mais peneiras cadastradas na plataforma e quantos atletas já demonstraram interesse em participar.</p>
+                <span class="est-demo-badge" id="demoBadge" hidden>🧪 Dados demonstrativos</span>
+            </div>
+        </div>
+
+        <noscript>
+            <div class="wrap"><p class="est-aviso">Ative o JavaScript para visualizar os gráficos desta página.</p></div>
+        </noscript>
+
+        <!-- ================= PARTICIPAÇÃO DOS ATLETAS (cards gerais) ================= -->
+        <section class="s est-section reveal" id="participacao" aria-labelledby="tit-participacao">
+            <div class="wrap">
+                <div class="sh"><h2 id="tit-participacao">Participação dos atletas</h2></div>
+                <div class="est-cards" id="cardsParticipacao"></div>
+            </div>
+        </section>
+
+        <!-- ================= PENEIRAS POR MODALIDADE (rosca) ================= -->
+        <section class="s est-section reveal" id="modalidades" aria-labelledby="tit-modalidades">
+            <div class="wrap">
+                <div class="sh"><h2 id="tit-modalidades">Peneiras cadastradas por modalidade</h2></div>
+                <div class="est-painel est-rosca">
+                    <div class="est-rosca-grafico" id="graficoRosca" role="img" aria-label="Gráfico de rosca com a porcentagem de peneiras por modalidade"></div>
+                    <ul class="est-legenda" id="legendaRosca"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= INFOGRÁFICO COMPARATIVO ================= -->
+        <section class="s est-section reveal" id="comparativo" aria-labelledby="tit-comparativo">
+            <div class="wrap">
+                <div class="sh"><h2 id="tit-comparativo">Comparativo entre modalidades</h2></div>
+                <div class="est-painel">
+                    <p class="est-sub">O comprimento de cada barra é proporcional à fatia de peneiras da modalidade.</p>
+                    <div class="est-comparativo" id="infograficoComparativo"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GRÁFICO DE PARTICIPANTES ================= -->
+        <section class="s est-section reveal" id="grafico-participantes" aria-labelledby="tit-grafico">
+            <div class="wrap">
+                <div class="sh"><h2 id="tit-grafico">Atletas interessados por modalidade</h2></div>
+                <div class="est-painel">
+                    <div class="est-barras" id="graficoBarras" role="img" aria-label="Gráfico de barras com a quantidade de atletas interessados por modalidade"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DESTAQUES ================= -->
+        <section class="s est-section reveal" id="destaques" aria-labelledby="tit-destaques">
+            <div class="wrap">
+                <div class="sh"><h2 id="tit-destaques">Destaques das estatísticas</h2></div>
+                <div class="est-destaques" id="listaDestaques"></div>
+            </div>
+        </section>
+
+        <!-- ================= OBSERVAÇÃO ================= -->
+        <section class="s est-section" style="padding-top:0" aria-label="Observação sobre os dados">
+            <div class="wrap">
+                <aside class="est-obs" id="observacao">
+                    <span class="est-obs-icone" aria-hidden="true">ℹ️</span>
+                    <p id="textoObservacao">Os números desta página servem para ilustrar o painel e podem mudar conforme novas peneiras e inscrições forem registradas.</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer>
+        <div class="wrap">
+            <div class="fg">
+                <div>
+                    <div class="logo" style="color:#fff"> PA<b>-Sports</b></div>
+                    <p style="font-size:.92rem">A maior plataforma de peneiras esportivas do Brasil. Conectando talentos aos melhores clubes e equipes do país.</p>
+                </div>
+                <div>
+                    <h4>Esportes</h4>
+                    <ul>
+                        <li>Futebol</li>
+                        <li>Basquete</li>
+                        <li>Vôlei</li>
+                        <li>Natação</li>
+                        <li>Tênis</li>
+                        <li>Atletismo</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Plataforma</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="estatisticas.html">Estatísticas</a></li>
+                        <li><a href="downloads.html">Downloads</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Institucional</h4>
+                    <ul>
+                        <li>contato@scoutbr.com.br</li>
+                        <li>(11) 9999-0000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="cp">© PA-Sports · Todos os direitos reservados · Feito para o esporte brasileiro</div>
+        </div>
+    </footer>
+
+    <!-- Scripts: compartilhado + dados + específico da página -->
+    <script src="js/comum.js"></script>
+    <script src="js/dados-estatisticas.js"></script>
+    <script src="js/estatisticas.js"></script>
+</body>
+</html>

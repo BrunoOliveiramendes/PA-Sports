@@ -1,0 +1,711 @@
+/* =========================================================
+   PA-SPORTS · ESTATÍSTICAS DAS PENEIRAS
+   Usa as variáveis de tema de comum.css (claro/escuro).
+   Cada modalidade define sua cor em --c (inline, vindo do JS).
+========================================================= */
+
+/* =========================================================
+   HERO / TÍTULO
+========================================================= */
+
+.est-hero {
+    background: linear-gradient(135deg, var(--pri), #0d3a2a);
+    color: #fff;
+    padding: 56px 0 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.est-hero:after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 36px solid rgba(34, 197, 94, 0.15);
+}
+
+.est-hero .wrap {
+    position: relative;
+    z-index: 1;
+}
+
+.est-hero h1 {
+    font-size: clamp(2rem, 5.5vw, 3.4rem);
+    line-height: 1.1;
+    margin: 14px 0;
+    letter-spacing: -1.2px;
+}
+
+.est-hero h1 span {
+    color: #4ade80;
+}
+
+.est-hero p {
+    max-width: 620px;
+    opacity: 0.85;
+    font-size: 1.08rem;
+    margin: 0 0 18px;
+}
+
+.est-demo-badge {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.est-aviso {
+    background: var(--surf);
+    border: 1px solid var(--bd);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 24px;
+}
+
+
+/* =========================================================
+   SEÇÕES / PAINÉIS
+========================================================= */
+
+.est-section {
+    padding: 36px 0;
+}
+
+.est-painel {
+    background: var(--surf);
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--sh);
+}
+
+.est-sub {
+    margin: 0 0 20px;
+    color: var(--mut);
+    font-size: 0.92rem;
+}
+
+/* Entrada suave das seções ao rolar a página */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* =========================================================
+   CARDS ESTATÍSTICOS (PARTICIPAÇÃO)
+========================================================= */
+
+.est-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.est-card {
+    --c: var(--acc);
+    background: var(--surf);
+    border: 1px solid var(--bd);
+    border-top: 5px solid var(--c);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.est-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sh);
+}
+
+.est-card-icone {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    background: color-mix(in srgb, var(--c) 18%, transparent);
+}
+
+.est-card-valor {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.est-card-rotulo {
+    color: var(--mut);
+    font-size: 0.95rem;
+}
+
+.est-card-barra {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--surf2);
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.est-card-barra i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: var(--c);
+    transition: width 1.1s cubic-bezier(.2, .8, .2, 1);
+}
+
+.est-card-parte {
+    font-size: 0.8rem;
+    color: var(--mut);
+}
+
+/* Card principal: maior e em destaque */
+.est-card.principal {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    border: 0;
+    color: #fff;
+    background: linear-gradient(135deg, var(--pri), #0d5a35);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.est-card.principal:after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -90px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 30px solid rgba(34, 197, 94, 0.18);
+}
+
+.est-card.principal .est-card-icone {
+    width: 72px;
+    height: 72px;
+    font-size: 2.2rem;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.est-card.principal .est-card-valor {
+    font-size: clamp(3rem, 8vw, 4.6rem);
+    margin: 0;
+    color: #4ade80;
+}
+
+.est-card.principal .est-card-rotulo {
+    color: #fff;
+    opacity: 0.9;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.est-card.principal .est-card-texto {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   GRÁFICO DE ROSCA
+========================================================= */
+
+.est-rosca {
+    display: grid;
+    grid-template-columns: minmax(240px, 380px) 1fr;
+    gap: 36px;
+    align-items: center;
+}
+
+.est-rosca-grafico {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.est-rosca-grafico svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.est-rosca-trilho {
+    fill: none;
+    stroke: var(--surf2);
+    stroke-width: 26;
+}
+
+.est-segmento {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 26;
+    stroke-dasharray: 0 100;
+    cursor: pointer;
+    outline: none;
+    transition: stroke-dasharray 1.1s cubic-bezier(.2, .8, .2, 1), stroke-width 0.2s, opacity 0.2s;
+}
+
+.est-rosca-grafico.ativo .est-segmento:not(.ativo) {
+    opacity: 0.3;
+}
+
+.est-segmento.ativo {
+    stroke-width: 32;
+}
+
+.est-segmento:focus-visible {
+    stroke-width: 32;
+}
+
+.est-rosca-centro {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+}
+
+.est-rosca-emoji {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.est-rosca-pct {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.est-rosca-nome {
+    color: var(--mut);
+    font-size: 0.9rem;
+    max-width: 60%;
+}
+
+
+/* =========================================================
+   LEGENDA
+========================================================= */
+
+.est-legenda {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.est-legenda li {
+    --c: var(--acc);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border: 1px solid var(--bd);
+    border-left: 6px solid var(--c);
+    border-radius: 12px;
+    background: var(--bg);
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.est-legenda li:hover,
+.est-legenda li:focus-visible,
+.est-legenda li.ativo {
+    transform: translateX(4px);
+    box-shadow: var(--sh);
+    background: var(--surf2);
+}
+
+.est-legenda-emoji {
+    font-size: 1.5rem;
+}
+
+.est-legenda-nome {
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.est-legenda-nome small {
+    font-weight: 500;
+    color: var(--mut);
+    font-size: 0.8rem;
+}
+
+.est-legenda-pct {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--c);
+}
+
+
+/* =========================================================
+   INFOGRÁFICO COMPARATIVO
+========================================================= */
+
+.est-comparativo {
+    display: grid;
+    gap: 18px;
+}
+
+.est-linha {
+    --c: var(--acc);
+    display: grid;
+    grid-template-columns: 130px 1fr 64px;
+    align-items: center;
+    gap: 16px;
+    border-radius: 12px;
+    padding: 4px 6px;
+    transition: background 0.2s;
+}
+
+.est-linha:hover {
+    background: var(--surf2);
+}
+
+.est-linha-nome {
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.est-linha-trilho {
+    height: 26px;
+    border-radius: 99px;
+    background: var(--surf2);
+    overflow: hidden;
+}
+
+.est-linha:hover .est-linha-trilho {
+    background: var(--bd);
+}
+
+.est-linha-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background:
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0 10px, transparent 10px 20px),
+        var(--c);
+    transition: width 1.2s cubic-bezier(.2, .8, .2, 1);
+}
+
+.est-linha-pct {
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   GRÁFICO DE BARRAS (PARTICIPANTES)
+========================================================= */
+
+.est-barras {
+    position: relative;
+    padding-left: 44px;
+}
+
+.est-barras-area {
+    position: relative;
+    height: 280px;
+}
+
+.est-grade {
+    position: absolute;
+    left: -44px;
+    right: 0;
+    height: 0;
+    border-top: 1px dashed var(--bd);
+}
+
+.est-grade span {
+    position: absolute;
+    left: 0;
+    top: -10px;
+    width: 36px;
+    text-align: right;
+    font-size: 0.75rem;
+    color: var(--mut);
+    background: var(--surf);
+    font-variant-numeric: tabular-nums;
+}
+
+.est-colunas {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), 1fr);
+    gap: clamp(10px, 4vw, 44px);
+    padding: 0 clamp(4px, 2vw, 24px);
+    align-items: end;
+}
+
+.est-coluna {
+    --c: var(--acc);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    cursor: default;
+    outline: none;
+}
+
+.est-coluna-valor {
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.est-coluna-barra {
+    width: 100%;
+    max-width: 96px;
+    height: 0;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 60%, #000));
+    transition: height 1.2s cubic-bezier(.2, .8, .2, 1), filter 0.2s;
+}
+
+.est-colunas:hover .est-coluna:not(:hover) .est-coluna-barra {
+    filter: saturate(0.4) opacity(0.6);
+}
+
+.est-colunas:hover .est-coluna:hover .est-coluna-barra {
+    filter: brightness(1.1);
+}
+
+.est-eixo {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), 1fr);
+    gap: clamp(10px, 4vw, 44px);
+    padding: 12px clamp(4px, 2vw, 24px) 0;
+}
+
+.est-eixo div {
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.est-eixo b {
+    display: block;
+    font-size: 1.4rem;
+}
+
+.est-eixo small {
+    display: block;
+    color: var(--mut);
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   DESTAQUES
+========================================================= */
+
+.est-destaques {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.est-destaque {
+    --c: var(--acc);
+    background: var(--surf);
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.est-destaque:before {
+    content: "";
+    position: absolute;
+    right: -34px;
+    top: -34px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+
+.est-destaque:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sh);
+}
+
+.est-destaque-emoji {
+    position: absolute;
+    right: 14px;
+    top: 10px;
+    font-size: 1.6rem;
+}
+
+.est-destaque-valor {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    color: var(--c);
+    font-variant-numeric: tabular-nums;
+    position: relative;
+}
+
+.est-destaque p {
+    margin: 8px 0 16px;
+    color: var(--mut);
+    position: relative;
+}
+
+.est-destaque .est-card-barra {
+    margin-top: 0;
+}
+
+
+/* =========================================================
+   OBSERVAÇÃO
+========================================================= */
+
+.est-obs {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--surf);
+    border: 1px solid var(--bd);
+    border-left: 6px solid #f59e0b;
+    border-radius: 14px;
+    padding: 18px 22px;
+}
+
+.est-obs p {
+    margin: 0;
+    color: var(--mut);
+    font-size: 0.95rem;
+}
+
+.est-obs-icone {
+    font-size: 1.3rem;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 1000px) {
+    .est-cards,
+    .est-destaques {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 780px) {
+    .est-rosca {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .est-painel {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .est-cards,
+    .est-destaques {
+        grid-template-columns: 1fr;
+    }
+
+    .est-card.principal {
+        padding: 24px;
+    }
+
+    .est-linha {
+        grid-template-columns: 1fr 56px;
+        gap: 6px 12px;
+    }
+
+    .est-linha-nome {
+        grid-column: 1 / -1;
+    }
+
+    .est-barras {
+        padding-left: 38px;
+    }
+
+    .est-grade {
+        left: -38px;
+    }
+
+    .est-barras-area {
+        height: 240px;
+    }
+
+    .est-coluna-valor {
+        font-size: 0.95rem;
+    }
+
+    .est-eixo div {
+        font-size: 0.75rem;
+    }
+
+    .est-eixo b {
+        font-size: 1.2rem;
+    }
+}
+
+/* Sem animação: mostra tudo já preenchido */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Garante que o atributo hidden funcione nos elementos estilizados */
+.est-demo-badge[hidden] {
+    display: none;
+}
